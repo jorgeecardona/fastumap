@@ -1,25 +1,30 @@
+# fastumap -- human task verbs. The CI-graded tasks (lint/typecheck/test/build)
+# delegate to the matching moon task, so the command + its inputs/outputs live in
+# ONE place (moon.yml) and `make` runs exactly what CI runs, with moon's caching.
+# The rest (sync, format = write, the bench/grade drivers, tox, bump, install-hooks)
+# have no moon task and run directly here.
 .PHONY: sync lint format typecheck test check build grade bench bench-report tox fargate constrained minibatch-1m install-hooks
 
 sync:
 	uv sync
 
 lint:
-	uv run ruff check src tests bench
+	moon run :lint
 
 format:
 	uv run ruff format src tests bench
 
 typecheck:
-	uv run pyright
+	moon run :typecheck
 
 test:
-	uv run pytest
+	moon run :test
 
 # Mirror CI's gate locally.
 check: lint typecheck test
 
 build:
-	uv build --out-dir dist
+	moon run :build
 
 # Print the grading table (fastumap vs umap-learn vs PCA vs random) over five seeds.
 grade:
@@ -52,8 +57,8 @@ constrained:
 minibatch-1m:
 	sh bench/minibatch_1m.sh
 
-bump:
-	sh scripts/bump-version $(TYPE)
+bump: ## bump version in pyproject.toml -- TYPE=patch|minor|major (default patch)
+	./scripts/bump-version $(or $(TYPE),patch)
 
 install-hooks:
 	git config core.hooksPath .githooks
