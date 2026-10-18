@@ -48,3 +48,7 @@ src/fastumap/*.so
 .mcp.json
 .claude/
 site/          # mkdocs build output
+
+# Personal, machine-specific agent overrides (AGENTS.md is tracked)
+AGENTS.local.md
+CLAUDE.local.md
