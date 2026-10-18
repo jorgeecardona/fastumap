@@ -30,7 +30,7 @@ Architecture:
 
 ## Test
 
-- `make test` runs pytest (`uv run pytest`).
+- `make test` runs pytest with coverage (`uv run pytest --cov=fastumap --cov-report=term-missing`).
 - `make check` = `make lint` + `make typecheck` + `make test`. Must pass before every commit.
 - Coverage floor is 90% (enforced by pytest-cov in `make test`). `grade.py` is excluded from
   coverage (it is the `make grade` CLI, not part of the library).
@@ -41,7 +41,7 @@ Architecture:
 ## Style
 
 - `make format` — `uv run ruff format src tests bench` (line length 100, target py311).
-- `make lint` — `uv run ruff check src tests bench`.
+- `make lint` — `uv run ruff check src tests bench` (`select = ["E","F","W","I","B","UP","SIM","RUF"]`).
 - `make typecheck` — `uv run pyright` (strict mode).
   - `reportMissingTypeStubs`, `reportUnknownMemberType`, `reportUnknownVariableType`,
     `reportUnknownArgumentType` are relaxed to accommodate numpy 2.x and scipy's missing stubs.
@@ -51,16 +51,18 @@ Architecture:
 
 ## Gotchas
 
-- **Version lives only in `pyproject.toml`**. A CI `version-guard` script (`scripts/ci-version-guard`)
-  enforces a version bump on any `src/` change. Use `make bump TYPE=patch` (or `minor`/`major`) to
-  bump; never hand-edit the version or copy it into another file.
+- **Version lives only in `pyproject.toml`** (static; maturin reads it at build time; `__version__`
+  at runtime is read from distribution metadata — never copy it into another file). The pre-commit
+  hook auto-bumps the patch version when `src/**/*.py` changes (`.githooks/pre-commit` runs
+  `scripts/bump-version patch`); CI's `version-guard` script enforces the same rule. Use
+  `make bump TYPE=patch` (or `minor`/`major`) for deliberate bumps; never hand-edit.
 - **Rust extension must be compiled before tests are meaningful.** After any change under `rust/`,
   run `uv sync` (or `uv sync --reinstall-package fastumap`) to rebuild `fastumap._accel`. If you
   skip this, tests still pass on the numpy fallback path but do not exercise the native kernel.
   `fastumap.accelerator_active()` tells you which path is live.
 - **`make check` does not rebuild the wheel.** Rust changes require a manual `uv sync` first.
-  `moon run :test` is aware of `rust/**/*.rs` as an input and will trigger a rebuild through
-  maturin when those files change; `make test` does not.
+  The `:test` task treats `rust/**/*.rs` as an input and triggers a rebuild of `fastumap._accel`
+  via maturin when those files change.
 - **No numba or llvmlite at import.** A test enforces this. Never add a dependency that pulls in
   numba (even transitively) into the runtime deps.
 - **Approximate kNN (`fastumap[ann]`) changes reproducibility.** Output above 16,384 points is
