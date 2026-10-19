@@ -3,7 +3,7 @@
 [![pipeline status](https://gitlab.com/cardona-oss/fastumap/badges/main/pipeline.svg)](https://gitlab.com/cardona-oss/fastumap/-/pipelines)
 [![PyPI version](https://img.shields.io/pypi/v/fastumap.svg)](https://pypi.org/project/fastumap/)
 [![Python versions](https://img.shields.io/pypi/pyversions/fastumap.svg)](https://pypi.org/project/fastumap/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://gitlab.com/cardona-oss/fastumap/-/blob/main/LICENSE)
 
 <!-- --8<-- [start:pitch] -->
 UMAP and clustering that import in milliseconds: native Rust kernels shipped in the wheel, no
@@ -393,6 +393,6 @@ detail for coding agents is in [AGENTS.md](https://gitlab.com/cardona-oss/fastum
 fastumap is an independent reimplementation of the UMAP algorithm
 ([McInnes, Healy & Melville, arXiv:1802.03426](https://arxiv.org/abs/1802.03426)). It is not
 affiliated with or endorsed by the UMAP authors, and it is not a drop-in replacement; the public
-API is deliberately small. MIT © Jorge Cardona; see [LICENSE](LICENSE).
+API is deliberately small. MIT © Jorge Cardona; see [LICENSE](https://gitlab.com/cardona-oss/fastumap/-/blob/main/LICENSE).
 
 <!-- --8<-- [end:license] -->
