@@ -1,18 +1,19 @@
 # fastumap
 
-**Fast, import-light UMAP and clustering — milliseconds to import, native Rust kernels, no import-time JIT.**
+[![pipeline status](https://gitlab.com/cardona-oss/fastumap/badges/main/pipeline.svg)](https://gitlab.com/cardona-oss/fastumap/-/pipelines)
+[![PyPI version](https://img.shields.io/pypi/v/fastumap.svg)](https://pypi.org/project/fastumap/)
+[![Python versions](https://img.shields.io/pypi/pyversions/fastumap.svg)](https://pypi.org/project/fastumap/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 <!-- --8<-- [start:pitch] -->
-A UMAP and clustering library for environments where a JIT compiler at import time is not
-acceptable: serverless functions, small or CPU-limited containers, and autoscaled workers that pay
-a cold start on every new process.
+UMAP and clustering that import in milliseconds: native Rust kernels shipped in the wheel, no
+import-time JIT. For serverless functions, small or CPU-limited containers, and autoscaled workers
+that pay a cold start on every new process.
 
-umap-learn compiles its kernels with numba and LLVM the first time the package is imported. That
-costs seconds on a workstation and minutes on a CPU-throttled container, and it recurs on every
-cold start rather than once per machine. NumPy and SciPy are equally compiled code, but they ship
-their machine code prebuilt in the wheel, so they load immediately. fastumap reimplements the UMAP
-algorithm on top of them, with precompiled Rust kernels (also shipped in the wheel) for the parts
-that need to be fast. Nothing is left to compile at import.
+umap-learn compiles its kernels with numba and LLVM the first time the package is imported: seconds
+on a workstation, minutes on a CPU-throttled container, and again on every cold start. fastumap
+reimplements the UMAP algorithm on NumPy and SciPy (prebuilt machine code) plus precompiled Rust
+kernels for the hot loops. Nothing is left to compile at import.
 
 | | cold import | added to image |
 |---|---:|---:|
@@ -22,6 +23,23 @@ that need to be fast. Nothing is left to compile at import.
 Projection quality stays within 0.01 neighbour overlap of umap-learn; the measurements are below.
 
 <!-- --8<-- [end:pitch] -->
+## Why fastumap
+
+- **vs. umap-learn (the standard UMAP).** umap-learn JIT-compiles its numba kernels on first
+  import: about 21 s cold, on every new process, plus ~172 MB in the image. fastumap imports in
+  ~12 ms and adds nothing, because its kernels are compiled at *build* time and shipped in the
+  wheel. Projection quality stays within 0.01 neighbour overlap; per-call latency on the native
+  kernel path is roughly even. umap-learn remains the broader, more battle-tested reference;
+  fastumap's API is deliberately small and is **not** a drop-in replacement.
+- **vs. scikit-learn clustering.** `cluster` reimplements k-means, spectral, DBSCAN and HDBSCAN on
+  numpy + scipy plus the native k-means kernel, with no scikit-learn import, so clustering keeps the
+  same fast-import property. If you already pull in scikit-learn, its clustering is more complete.
+- **Does:** UMAP projection into any output dimension (2-D/3-D or ~10-D for clustering), supervised
+  projection, fit / transform / persist for server reuse, the four clustering methods above, an
+  optional approximate-kNN backend for large `n`, and an automatic BLAS thread cap under a CPU quota.
+- **Does not:** sparse input or rolling windows (densify and refit instead), the full umap-learn
+  feature surface, or a macOS prebuilt wheel (macOS builds from the sdist and needs a Rust toolchain).
+
 ## Install
 <!-- --8<-- [start:install] -->
 
@@ -48,24 +66,6 @@ labels = cluster(x, method="kmeans", n_clusters=5)    # (1000,) cluster ids
 `umap_project(x, d)` returns a `d`-dimensional layout; `cluster(x, method=...)` groups points
 directly. Neither imports umap-learn, numba or scikit-learn. See [Usage](#usage) and
 [Clustering](#clustering) below for the full options.
-
-## Why fastumap
-
-- **vs. umap-learn (the standard UMAP).** umap-learn JIT-compiles its numba kernels the first time
-  it is imported — about 21 s cold, recurring on every new process, plus ~172 MB in the image.
-  fastumap imports in ~12 ms and adds nothing, because its kernels are compiled at *build* time and
-  shipped in the wheel. Projection quality stays within 0.01 neighbour overlap, and per-call latency
-  on the native kernel path is roughly even. umap-learn remains the broader, more battle-tested
-  reference; fastumap's API is deliberately small and is **not** a drop-in replacement for it.
-- **vs. scikit-learn clustering.** `cluster` reimplements k-means, spectral, DBSCAN and HDBSCAN on
-  numpy + scipy plus the native k-means kernel, with no scikit-learn import — so clustering keeps the
-  same fast-import property. If you already pull in scikit-learn for other reasons, its clustering is
-  more complete.
-- **Does:** UMAP projection into any output dimension (2-D/3-D or ~10-D for clustering), supervised
-  projection, fit / transform / persist for server reuse, the four clustering methods above, an
-  optional approximate-kNN backend for large `n`, and an automatic BLAS thread cap under a CPU quota.
-- **Does not:** sparse input or rolling windows (densify and refit instead), the full umap-learn
-  feature surface, or a macOS prebuilt wheel (macOS builds from the sdist and needs a Rust toolchain).
 
 ## Key features
 
@@ -365,7 +365,14 @@ Each of these is enforced by a test:
   The codebase is fully type-checked under pyright strict.
 
 <!-- --8<-- [end:guarantees] -->
-## Development
+## Links
+
+- **Repository:** https://gitlab.com/cardona-oss/fastumap
+- **PyPI:** https://pypi.org/project/fastumap/
+- **Changelog:** [CHANGELOG.md](https://gitlab.com/cardona-oss/fastumap/-/blob/main/CHANGELOG.md)
+- **Documentation:** <https://cardona-oss.gitlab.io/fastumap/>
+
+## Contributing
 <!-- --8<-- [start:development] -->
 
 ```bash
@@ -377,21 +384,15 @@ make constrained  # fit and cluster timing under 0.5, 1 and 2 vCPU, into a dated
 ```
 
 <!-- --8<-- [end:development] -->
-## License and attribution
+
+Toolchain, CI, and the release process live in [CONTRIBUTING.md](https://gitlab.com/cardona-oss/fastumap/-/blob/main/CONTRIBUTING.md); build and test
+detail for coding agents is in [AGENTS.md](https://gitlab.com/cardona-oss/fastumap/-/blob/main/AGENTS.md).
+## License
 <!-- --8<-- [start:license] -->
 
 fastumap is an independent reimplementation of the UMAP algorithm
 ([McInnes, Healy & Melville, arXiv:1802.03426](https://arxiv.org/abs/1802.03426)). It is not
 affiliated with or endorsed by the UMAP authors, and it is not a drop-in replacement; the public
-API is deliberately small. MIT licensed.
+API is deliberately small. MIT © Jorge Cardona; see [LICENSE](LICENSE).
 
 <!-- --8<-- [end:license] -->
-
-## Links
-
-- Repository: <https://gitlab.com/cardona-oss/fastumap>
-- PyPI: <https://pypi.org/project/fastumap/>
-- Documentation: <https://cardona-oss.gitlab.io/fastumap/>
-- Changelog: [CHANGELOG.md](https://gitlab.com/cardona-oss/fastumap/-/blob/main/CHANGELOG.md)
-</content>
-</invoke>
