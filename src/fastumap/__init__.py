@@ -34,9 +34,9 @@ __all__ = [
 ]
 
 if TYPE_CHECKING:
-    # pyproject is the single source of truth for the version (like musil). __version__ is
-    # read from the installed distribution metadata on first access, so it can never drift
-    # from what was published. Declared here for type checkers.
+    # pyproject is the single source of truth for the version. __version__ is read from the
+    # installed distribution metadata on first access, so it can never drift from what was
+    # published. Declared here for type checkers.
     __version__: str
 
     from .clustering import (
