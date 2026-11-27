@@ -38,7 +38,7 @@ tasks:
   # README.md and rust/README.md are inputs because the site includes them via pymdownx snippets.
   docs:
     command: 'uv run --extra docs mkdocs build --strict'
-    inputs: ['docs/**/*', 'mkdocs.yml', 'README.md', 'rust/README.md', 'src/**/*.py']
+    inputs: ['docs/**/*', 'mkdocs.yml', 'README.md', 'CHANGELOG.md', 'rust/README.md', 'src/**/*.py']
     outputs: ['site']
 
   # CI-side enforcement of "a src/ change carries a version bump".

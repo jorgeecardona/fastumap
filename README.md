@@ -1,11 +1,24 @@
-# fastumap
+<h1 align="center">fastumap</h1>
 
-[![pipeline status](https://gitlab.com/cardona-oss/fastumap/badges/main/pipeline.svg)](https://gitlab.com/cardona-oss/fastumap/-/pipelines)
-[![PyPI version](https://img.shields.io/pypi/v/fastumap.svg)](https://pypi.org/project/fastumap/)
-[![Python versions](https://img.shields.io/pypi/pyversions/fastumap.svg)](https://pypi.org/project/fastumap/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://gitlab.com/cardona-oss/fastumap/-/blob/main/LICENSE)
+<p align="center"><strong>Run UMAP projection and clustering where a JIT compiler at import is too slow: fastumap imports in about 12 ms, with Rust kernels prebuilt in the wheel.</strong></p>
 
-[Documentation](https://cardona-oss.gitlab.io/fastumap/) · [Source](https://gitlab.com/cardona-oss/fastumap)
+<p align="center">
+  <a href="https://pypi.org/project/fastumap/"><img alt="PyPI" src="https://img.shields.io/pypi/v/fastumap?style=flat-square"></a>
+  <a href="https://pypi.org/project/fastumap/"><img alt="Python versions" src="https://img.shields.io/pypi/pyversions/fastumap?style=flat-square"></a>
+  <a href="https://cardona-oss.gitlab.io/fastumap/"><img alt="Docs" src="https://img.shields.io/badge/docs-cardona--oss.gitlab.io%2Ffastumap-blue?style=flat-square"></a>
+  <a href="https://gitlab.com/cardona-oss/fastumap/-/pipelines"><img alt="Pipeline" src="https://img.shields.io/gitlab/pipeline-status/cardona-oss%2Ffastumap?branch=main&style=flat-square"></a>
+  <a href="https://gitlab.com/cardona-oss/fastumap/-/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <a href="https://cardona-oss.gitlab.io/fastumap/">Documentation</a> ·
+  <a href="https://gitlab.com/cardona-oss/fastumap">Source</a> ·
+  <a href="https://gitlab.com/cardona-oss/fastumap/-/blob/main/CHANGELOG.md">Changelog</a>
+</p>
+
+---
+
+## Overview
 
 <!-- --8<-- [start:pitch] -->
 A UMAP and clustering library for environments where a JIT compiler at import time is not
@@ -28,8 +41,10 @@ is left to compile at import.
 
 Projection quality stays within 0.01 neighbour overlap of umap-learn; the measurements are below.
 
+Status: alpha.
+
 <!-- --8<-- [end:pitch] -->
-## Installation
+## Install
 <!-- --8<-- [start:install] -->
 
 ```bash
@@ -38,7 +53,7 @@ pip install fastumap[ann]            # adds an approximate kNN backend for large
 ```
 
 <!-- --8<-- [end:install] -->
-## Usage
+## Quickstart
 <!-- --8<-- [start:usage] -->
 
 ```python
@@ -333,7 +348,43 @@ Each of these is enforced by a test:
   The codebase is fully type-checked under pyright strict.
 
 <!-- --8<-- [end:guarantees] -->
-## Development
+## Why fastumap
+
+umap-learn is the reference implementation of UMAP, with a larger API. It compiles its kernels
+with numba the first time the package is imported, so each cold start pays for it. Use
+umap-learn when you need a feature that fastumap does not have, such as sparse input. Use
+fastumap when import time and image size matter.
+
+## Key features
+
+- Import takes under 200 ms, with no JIT compiler.
+- Rust kernels ship precompiled in the wheel.
+- Deterministic output: the same input and seed give the same bits in the same environment.
+- UMAP projection, supervised projection and clustering.
+- Any output dimension: 2 or 3 to plot, around 10 to cluster.
+- Optional approximate neighbour search with `fastumap[ann]`.
+
+## Limits
+
+Status: alpha. The API can change between minor versions.
+
+- Exact kNN is O(n²). Above roughly 20,000 points it dominates runtime; `pip install fastumap[ann]`
+  adds an approximate backend.
+- Dense inputs only. Densify sparse matrices before passing them.
+- Rolling windows are not supported. Refit when the window slides.
+- The native extension is required. `fastumap` raises `ImportError` without it and does not fall
+  back to a slower pure-Python path.
+- `densmap=True` and `chunk_count > 1` use a numpy loop, not the native kernel, so they are slower
+  on large inputs.
+
+## Links
+
+- Documentation: <https://cardona-oss.gitlab.io/fastumap/>
+- Repository: <https://gitlab.com/cardona-oss/fastumap>
+- PyPI: <https://pypi.org/project/fastumap/>
+- Changelog: [CHANGELOG.md](https://gitlab.com/cardona-oss/fastumap/-/blob/main/CHANGELOG.md)
+
+## Contributing
 <!-- --8<-- [start:development] -->
 
 ```bash
@@ -345,7 +396,7 @@ make constrained  # fit and cluster timing under 0.5, 1 and 2 vCPU, into a dated
 ```
 
 <!-- --8<-- [end:development] -->
-## License and attribution
+## License
 <!-- --8<-- [start:license] -->
 
 fastumap is an independent reimplementation of the UMAP algorithm

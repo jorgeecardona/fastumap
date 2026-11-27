@@ -8,9 +8,7 @@
 # never drift from it. The pages add navigation, framing and cross-links, not duplicated prose.
 site_name: fastumap
 site_description: "UMAP and clustering with no JIT at import, for serverless and CPU-limited containers"
-# The project has GitLab's unique-domain Pages enabled, so the site is served from this
-# generated hostname, not the path-based cardona-oss.gitlab.io/fastumap/.
-site_url: https://fastumap-942a24.gitlab.io/
+site_url: https://cardona-oss.gitlab.io/fastumap/
 repo_url: https://gitlab.com/cardona-oss/fastumap
 repo_name: cardona-oss/fastumap
 copyright: MIT licensed. An independent reimplementation of UMAP, not affiliated with its authors.
@@ -71,7 +69,7 @@ plugins:
             separate_signature: true
             show_signature_annotations: true
   - llmstxt:
-      markdown_description: "fastumap reimplements UMAP on NumPy and SciPy with precompiled Rust kernels shipped in the wheel, so nothing is compiled at import time."
+      markdown_description: "UMAP and clustering with no JIT at import, for serverless and CPU-limited containers. Rust kernels ship prebuilt in the wheel; nothing is compiled at import time."
       full_output: llms-full.txt
       sections:
         Usage documentation:
