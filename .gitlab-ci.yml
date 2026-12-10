@@ -107,7 +107,8 @@ ci:
 # the full suite 5x would overwhelm the memory-limited runner; `make tox` locally runs everything.
 # Needs Rust because installing fastumap now compiles the extension. Hard gate.
 test-matrix:
-  image: ghcr.io/astral-sh/uv:python3.13-bookworm-slim
+  # Not a bookworm-slim tag: those carry uv 0.9.30, which installs Python 3.15.0a5.
+  image: ghcr.io/astral-sh/uv:debian-slim
   needs: []
   interruptible: true
   rules:
@@ -132,7 +133,8 @@ test-matrix:
 # version-specific breakage outside that subset is caught the next day instead of at a release.
 # Runs ONLY on a schedule (Settings > CI/CD > Pipeline schedules, or `glab schedule list`).
 nightly:
-  image: ghcr.io/astral-sh/uv:python3.13-bookworm-slim
+  # Not a bookworm-slim tag: those carry uv 0.9.30, which installs Python 3.15.0a5.
+  image: ghcr.io/astral-sh/uv:debian-slim
   needs: []
   timeout: 2h
   rules:
