@@ -389,7 +389,7 @@ Status: alpha. The API can change between minor versions.
 
 ```bash
 make check        # lint, type-check, and tests
-make tox          # the suite across Python 3.11, 3.12, and 3.13
+make tox          # the suite across Python 3.11 to 3.15
 make bench-report # regenerate the quality + speed tables into a dated docs/bench/ report
 make fargate      # import and fit timing under one CPU cap (docker --cpus=0.5 --memory=2g)
 make constrained  # fit and cluster timing under 0.5, 1 and 2 vCPU, into a dated report

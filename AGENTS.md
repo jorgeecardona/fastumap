@@ -42,7 +42,7 @@ Architecture:
 - Coverage floor is 90% (enforced by pytest-cov via moon's `test` task). `grade.py` is excluded.
 - CI: `moon run :ci` (lint + format-check + typecheck + test + version-guard). On `main`,
   `moon run :release` publishes to PyPI via OIDC trusted publishing if the version is new.
-- Multi-Python tox sweep: `make tox` (Python 3.11, 3.12, 3.13).
+- Multi-Python tox sweep: `make tox` (Python 3.11 to 3.15).
 
 ## Style
 

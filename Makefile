@@ -46,7 +46,7 @@ bench: ## run the MNIST benchmark
 bench-report: ## regenerate the README benchmark numbers into a dated report under docs/bench/
 	uv run python bench/report.py
 
-tox: ## run the suite across Python 3.11/3.12/3.13 (uv provisions each interpreter)
+tox: ## run the suite across Python 3.11 to 3.15 (uv provisions each interpreter)
 	uv run tox
 
 # Run under a Fargate-like CPU/memory cap (needs Docker): import + fit timing on 0.5 vCPU.
