@@ -4,6 +4,8 @@ status: open
 area: capability
 owner: null
 filed: 2026-11-11
+needs:
+  - CL-7
 scope: M
 verify: test
 ---

@@ -63,13 +63,18 @@ cabildo issues show <slug>
 
 ## Open now
 
-<!-- BEGIN GENERATED INDEX — `cabildo issues reindex` -->
+<!-- BEGIN GENERATED INDEX: `prodc issue reindex` -->
 | Issue | Area | Scope | Verify | Status | Waiting on |
 |---|---|---|---|---|---|
-| [Mini-batch k-means fails on well-separated clusters (4.8x worse inertia)](26-08-2026-mini-batch-k-means-fails-on-well-separated-clusters-4-8x-worse.md) | capability | M | test | open | — |
+| [k-means does not report iterations and copies float32 input to float64](11-11-2026-kmeans-iterations-and-float32-input.md) | capability | M | test | open | — |
+| [An explicit n_iter=50 is replaced by 100 on the mini-batch path](11-11-2026-minibatch-n-iter-50-sentinel.md) | capability | S | test | open | — |
+| [choose_k does not pass batch_size through and does not warm-start candidate k+1](13-12-2026-choose-k-does-not-pass-batch-size-through-and-does-not-warm.md) | capability | M | test | open | — |
 | [Build and publish a docs site](25-08-2026-build-and-publish-a-docs-site.md) | harness | M | inspect | in-progress · @bronze-sentinel-79061 | — |
-| [macOS + Windows wheels in CI](25-08-2026-macos-windows-wheels-in-ci.md) | production | M | inspect | in-progress · @bronze-sentinel-79061 | — |
-| [Confirm the determinism guarantee on macOS in CI](25-08-2026-confirm-the-determinism-guarantee-on-macos-in-ci.md) | quality | S | test | open | macos-windows-wheels-in-ci |
+| [Re-run the 1M x 1024 k-means benchmark from #18 on the current release](13-12-2026-re-run-the-1m-x-1024-k-means-benchmark-from-18-on.md) | production | S | probe | open | — |
+| [hdbscan condensed tree rows are a bare tuple](11-11-2026-condense-rows-dataclass.md) | quality | XS | test | open | — |
+| [layout.py still checks _accel_optimize is not None](11-11-2026-layout-accel-none-check.md) | quality | XS | test | open | — |
+| [pca_reduce lives in projection.py but clustering uses it too](11-11-2026-pca-reduce-lives-in-projection.md) | quality | XS | inspect | open | — |
+| [Confirm the determinism guarantee on macOS in CI](25-08-2026-confirm-the-determinism-guarantee-on-macos-in-ci.md) | quality | S | test | open | — |
 
-_4 open — 2 open, 2 in-progress; 38 done. Generated; edit the files, then `cabildo issues reindex`._
+_9 open — 8 open, 1 in-progress; 40 done. Generated; edit the files, then `prodc issue reindex`._
 <!-- END GENERATED INDEX -->
